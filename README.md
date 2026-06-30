@@ -4,8 +4,8 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 ## To do
 
 ### Challenges
-- [ ] Setup UDP server
-- [ ] Write header section
+- [X] Setup UDP server
+- [X] Write header section
 - [ ] Write question section
 - [ ] Write answer section
 - [ ] Parse header section
@@ -14,4 +14,4 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Forwarding Server
 
 ### Bugs
-- [ ] 
+- [ ] `Cargo.toml` hardcodes the package name `codecrafters-dns-server` for testing purposes
