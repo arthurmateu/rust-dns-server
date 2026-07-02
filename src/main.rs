@@ -1,4 +1,4 @@
-use codecrafters_dns_server::{Header, Message, Question};
+use codecrafters_dns_server::{Answer, Header, Message, Question};
 use std::net::UdpSocket;
 
 fn main() {
@@ -34,7 +34,7 @@ fn get_message() -> Message {
         reserved: 0,
         response_code: 0,
         question_count: 1,
-        answer_record_count: 0,
+        answer_record_count: 1,
         authority_record_count: 0,
         additional_record_count: 0,
     };
@@ -45,8 +45,18 @@ fn get_message() -> Message {
         class: 1,
     };
 
+    let answer = Answer {
+        domain_name: Vec::from("\x0ccodecrafters\x02io\0".as_bytes()),
+        record_type: 1,
+        class: 1,
+        ttl: 60,
+        record_length: 4,
+        record_data: Vec::from("\x08\x08\x08\x08\0".as_bytes()),
+    };
+
     Message {
         header: header,
         question: question,
+        answer: answer,
     }
 }

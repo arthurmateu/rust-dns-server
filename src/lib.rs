@@ -1,7 +1,7 @@
 pub struct Message {
     pub header: Header,
     pub question: Question,
-    // answer: u16,
+    pub answer: Answer,
     // authority: u16,
     // additional: u16,
 }
@@ -11,9 +11,8 @@ impl Message {
         let mut bytes = Vec::new();
 
         bytes.extend_from_slice(&self.header.to_bytes());
-        println!("{:?}", bytes);
         bytes.extend_from_slice(&self.question.to_bytes());
-        println!("{:?}", bytes);
+        bytes.extend_from_slice(&self.answer.to_bytes());
         bytes
     }
 }
@@ -28,14 +27,14 @@ pub struct Header {
     pub recursion_available: bool,
     pub reserved: u16,
     pub response_code: u16,
-    pub question_count: u16, // should eventually be dynamic
+    pub question_count: u16, // TODO: turn dynamic with information from the question section
     pub answer_record_count: u16,
     pub authority_record_count: u16,
     pub additional_record_count: u16,
 }
 
 impl Header {
-    pub fn to_bytes(self) -> Vec<u8> {
+    fn to_bytes(self) -> Vec<u8> {
         let mut bytes = Vec::with_capacity(12);
 
         bytes.extend_from_slice(&self.packet_identifier.to_be_bytes());
@@ -63,15 +62,14 @@ impl Header {
     }
 }
 
-// https://www.rfc-editor.org/rfc/rfc1035#section-4.1.2
 pub struct Question {
-    pub domain_name: Vec<u8>, // should eventually be dynamic from string -> encoded
-    pub record_type: u16,     // https://www.rfc-editor.org/rfc/rfc1035#section-3.2.2
-    pub class: u16,           // https://www.rfc-editor.org/info/rfc1035/#section-3.2.4
+    pub domain_name: Vec<u8>, // TODO: turn into string and dynamically turn it into bytes
+    pub record_type: u16,
+    pub class: u16,
 }
 
 impl Question {
-    pub fn to_bytes(self) -> Vec<u8> {
+    fn to_bytes(self) -> Vec<u8> {
         let mut bytes = Vec::new();
 
         bytes.extend_from_slice(&self.domain_name);
@@ -82,5 +80,28 @@ impl Question {
 
     fn _encode_domain_name() -> Vec<u8> {
         todo!()
+    }
+}
+
+pub struct Answer {
+    pub domain_name: Vec<u8>, // NOTE: same encoding as the question section
+    pub record_type: u16,
+    pub class: u16,
+    pub ttl: u32, // has to occupy 4 bytes
+    pub record_length: u16,
+    pub record_data: Vec<u8>,
+}
+
+impl Answer {
+    fn to_bytes(self) -> Vec<u8> {
+        let mut bytes = Vec::new();
+
+        bytes.extend_from_slice(&self.domain_name);
+        bytes.extend_from_slice(&self.record_type.to_be_bytes());
+        bytes.extend_from_slice(&self.class.to_be_bytes());
+        bytes.extend_from_slice(&self.ttl.to_be_bytes());
+        bytes.extend_from_slice(&self.record_length.to_be_bytes());
+        bytes.extend_from_slice(&self.record_data);
+        bytes
     }
 }

@@ -7,7 +7,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Setup UDP server
 - [X] Write header section
 - [X] Write question section
-- [ ] Write answer section
+- [X] Write answer section
 - [ ] Parse header section
 - [ ] Parse question section
 - [ ] Parse compressed packet
